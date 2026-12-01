@@ -1,11 +1,65 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
-</head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>FASTBOT — KYYZN</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--line:#333;--pink:#ef7898;--muted:#999}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:14px ui-monospace,monospace;padding-bottom:76px}
+header{position:sticky;top:0;background:#090909;border-bottom:1px solid #333;padding:15px;display:flex;align-items:center;gap:12px;z-index:3}
+.logo{width:42px;height:42px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:22px;text-shadow:0 0 12px white}
+h1{font-size:21px;letter-spacing:3px;margin:0;color:var(--pink)}header small{color:#aaa}
+main{max-width:720px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}
+.panel{background:linear-gradient(145deg,#121212,#090909);border:1px solid var(--line);border-radius:9px;padding:17px;margin-bottom:14px;position:relative}
+.panel:before{content:"";position:absolute;left:-1px;top:-1px;width:16px;height:16px;border-left:2px solid #aaa;border-top:2px solid #aaa}
+.eyebrow{color:#aaa;letter-spacing:2px;font-size:11px}.hero{display:flex;gap:15px;align-items:center}.boticon{width:68px;height:68px;border:1px solid #555;border-radius:15px;display:grid;place-items:center;font-size:30px}
+h2{font-size:16px;letter-spacing:1px;color:var(--pink);margin:0 0 7px}.muted,.note{color:var(--muted);line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#080808;border:1px solid #292929;padding:12px;border-radius:7px}.stat b{display:block;font-size:24px}.stat small{color:#aaa}
+button,input,textarea{font:inherit}button{cursor:pointer}.btn{width:100%;padding:13px;border:1px solid #555;background:#080808;color:white;border-radius:7px;margin-top:9px}.btn.primary{background:#f3f3f3;color:#080808;font-weight:bold}.btn.pink{border-color:var(--pink);color:var(--pink)}
+label{display:block;color:#aaa;margin:13px 0 6px}textarea,input{width:100%;padding:12px;border:1px solid #444;background:#050505;color:white;border-radius:7px;outline:none}textarea:focus,input:focus{border-color:var(--pink)}
+.chat{height:300px;overflow:auto;background:#050505;border:1px solid #333;border-radius:7px;padding:10px;margin:12px 0}.msg{white-space:pre-wrap;line-height:1.55;padding:10px;border:1px solid #333;border-radius:8px;margin:8px 0}.user{margin-left:10%;background:#191116}.assistant{margin-right:10%;background:#111}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:1px solid #444;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:4}
+nav button{border:0;background:none;color:#888;padding:10px 1px;font-size:10px}nav button.active{color:white;background:#292929}nav span{display:block;font-size:19px;margin-bottom:4px}
+#startup{position:fixed;inset:0;background:#050505;z-index:10;display:grid;place-items:center;text-align:center;transition:opacity .4s}
+#startup.hide{opacity:0;pointer-events:none}.startlogo{font-size:38px;text-shadow:0 0 18px white}.starttitle{font-size:28px;letter-spacing:7px;margin:14px}.track{width:230px;height:3px;background:#333;margin:25px auto}.track i{display:block;height:100%;width:0;background:white;animation:load 2s forwards}@keyframes load{to{width:100%}}
+.logitem{padding:10px 0;border-bottom:1px solid #292929;color:#bbb}.logitem time{color:var(--pink);margin-right:8px}
+a{color:var(--pink)}
+</style></head>
+<body>
+<div id="startup"><div><div class="startlogo">✦</div><div class="starttitle">FASTBOT</div><div class="eyebrow">SYSTEM INITIALIZATION</div><div class="track"><i></i></div><div class="muted">Memuat aplikasi...</div></div></div>
+<header><div class="logo">✦</div><div><h1>FASTBOT</h1><small>STUDY ASSISTANT · KYYZN</small></div><small style="margin-left:auto;color:#ef7898">● ONLINE</small></header>
+<main>
+<section class="page active" id="home"><div class="panel"><div class="hero"><div class="boticon">♙</div><div><h2>DASHBOARD</h2><div class="muted">Asisten belajar FASTBOT</div></div></div>
+<div class="stats"><div class="stat"><b id="countQ">0</b><small>PERTANYAAN</small></div><div class="stat"><b id="countRun">0</b><small>RUN</small></div><div class="stat"><b id="apiState">—</b><small>API STATUS</small></div></div></div>
+<div class="panel"><div class="eyebrow">QUICK ACCESS</div><button class="btn" onclick="go('bot')">✧ BUKA AI STUDY BOT</button><button class="btn" onclick="go('tools')">⌘ PILIH FITUR BELAJAR</button></div>
+<div class="panel"><div class="eyebrow">DEVELOPER</div><h2>KYYZN</h2><a href="https://sociabuzz.com/realkyy22/tribe" target="_blank" rel="noopener">DONATE DEVELOPER ↗</a></div></section>
+<section class="page" id="bot"><div class="panel"><h2>AI STUDY BOT</h2><p class="note">Tanyakan konsep, minta penjelasan, atau bahas soal latihan.</p><div class="chat" id="chat"><div class="msg assistant">FASTBOT siap. Apa yang ingin kamu pelajari?</div></div><label for="prompt">PESAN</label><textarea id="prompt" rows="3" placeholder="Tulis pertanyaan belajar..."></textarea><button class="btn primary" id="send">RUN AI</button><p class="note" id="botStatus">AI akan terhubung ke server FASTBOT.</p></div></section>
+<section class="page" id="tools"><div class="panel"><h2>PILIH FITUR</h2><label for="feature">FITUR BELAJAR</label><select id="feature" style="width:100%;padding:12px;background:#050505;color:white;border:1px solid #444;border-radius:7px"><option value="explain">Jelaskan materi</option><option value="solve">Bahas soal latihan</option><option value="formula">Bantu rumus dan perhitungan</option><option value="summary">Ringkas materi</option></select><label for="task">MATERI / PERTANYAAN</label><textarea id="task" rows="4" placeholder="Masukkan materi atau soal latihan..."></textarea><button class="btn primary" id="runFeature">RUN FEATURE</button><div id="featureResult" class="chat" aria-live="polite">Hasil akan tampil di sini.</div></div></section>
+<section class="page" id="status"><div class="panel"><h2>STATUS</h2><div class="logitem">Server API <b id="serverState">Belum diperiksa</b></div><div class="logitem">Mode <b>Asisten belajar</b></div><button class="btn" id="checkServer">CHECK SERVER</button><p class="note">Status server diperiksa langsung melalui endpoint health.</p></div></section>
+<section class="page" id="logs"><div class="panel"><h2>SYSTEM LOG</h2><div id="logsList"></div><button class="btn" id="clearLogs">CLEAR LOG</button></div></section>
+<section class="page" id="dev"><div class="panel"><h2>DEVELOPER</h2><div class="logitem">APP <b style="float:right">FASTBOT</b></div><div class="logitem">DEVELOPER <b style="float:right">KYYZN</b></div><div class="logitem">VERSION <b style="float:right">1.0.0</b></div><p><a href="https://sociabuzz.com/realkyy22/tribe" target="_blank" rel="noopener">DONATE ↗</a></p></div></section>
+</main>
+<nav><button class="active" data-page="home"><span>⌂</span>HOME</button><button data-page="bot"><span>✧</span>BOT</button><button data-page="tools"><span>⌘</span>FITUR</button><button data-page="status"><span>◉</span>STATUS</button><button data-page="logs"><span>☷</span>LOG</button></nav>
+<script>
+const $=id=>document.getElementById(id);let questions=0,runs=0,logs=[];
+function log(s){logs.unshift({t:new Date().toLocaleTimeString('id-ID'),s});$('logsList').innerHTML=logs.map(x=>`<div class="logitem"><time>${x.t}</time>${esc(x.s)}</div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));log('Buka halaman '+p.toUpperCase())}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+setTimeout(()=>$('startup').classList.add('hide'),2200);
+async function ask(text,feature='explain'){
+ const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,feature})});
+ const data=await res.json();if(!res.ok)throw new Error(data.error||'Permintaan gagal');return data.answer;
+}
+async function run(text,feature,target){
+ if(!text.trim()){alert('Isi pertanyaan atau materi terlebih dahulu.');return}
+ target.textContent='FASTBOT sedang berpikir...';runs++;questions++;$('countQ').textContent=questions;$('countRun').textContent=runs;
+ try{const answer=await ask(text,feature);target.textContent=answer;log('AI selesai: '+feature)}
+ catch(e){target.textContent='Gagal menghubungi AI: '+e.message;log('Error AI: '+e.message)}
+}
+$('send').onclick=async()=>{const text=$('prompt').value.trim();if(!text)return;const chat=$('chat');chat.insertAdjacentHTML('beforeend',`<div class="msg user">${esc(text)}</div>`);$('prompt').value='';const node=document.createElement('div');node.className='msg assistant';node.textContent='FASTBOT sedang berpikir...';chat.append(node);await run(text,'explain',node);chat.scrollTop=chat.scrollHeight};
+$('runFeature').onclick=()=>run($('task').value,$('feature').value,$('featureResult'));
+$('checkServer').onclick=async()=>{try{const r=await fetch('/api/health');if(!r.ok)throw Error();const d=await r.json();$('serverState').textContent=d.aiConfigured?'ONLINE · API CONFIGURED':'ONLINE · API KEY BELUM DIATUR';$('apiState').textContent=d.aiConfigured?'READY':'SETUP';log('Pemeriksaan server berhasil')}catch{$('serverState').textContent='OFFLINE';$('apiState').textContent='OFFLINE';log('Server tidak dapat dijangkau')}};
+$('clearLogs').onclick=()=>{$('logsList').innerHTML='';logs=[]};
+log('FASTBOT siap');
+</script></body></html>
